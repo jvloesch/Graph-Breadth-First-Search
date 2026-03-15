@@ -1,14 +1,14 @@
 from collections import deque
 
 def bfs(graph, root):
-    visited = [root]
-    queue = deque(root)
+    visited = {root}
+    queue = deque([root])
     
     while(queue):
         print(queue[0])
-        for node in graph.get(queue[0]):
+        for node in graph.get(queue[0], []):
             if node not in visited:
-                visited.append(node)
+                visited.add(node)
                 queue.append(node)
         queue.popleft()
 
@@ -20,11 +20,11 @@ print("Graph 1 from root 'A'")
 bfs(graph1, 'A')
 print()
 
-print("Graph 1 from root 'A'")
+print("Graph 2 from root 'A'")
 bfs(graph2, 'A')
 print()
 
-print("Graph 2 from root 'D'")
+print("Graph 1 from root 'D'")
 bfs(graph1, 'D')
 print()
 
